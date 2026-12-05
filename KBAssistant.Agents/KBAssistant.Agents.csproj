@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- Foundry/OpenAI responses clients are marked experimental. -->
+    <NoWarn>$(NoWarn);OPENAI001;MEAI001;AAIP002</NoWarn>
+    <UserSecretsId>425cdbb8-f83d-4c88-b355-a9f62a88f660</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KBAssistant.Core\KBAssistant.Core.csproj" />
+    <ProjectReference Include="..\KBAssistant.ServiceDefaults\KBAssistant.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Qdrant.Client" Version="17.0.1" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
+    <PackageReference Include="Microsoft.Agents.AI" Version="1.28.0" />
+    <PackageReference Include="Microsoft.Agents.AI.Foundry" Version="1.28.0-preview.261106.1" />
+    <PackageReference Include="Microsoft.Agents.AI.Hosting" Version="1.28.0-preview.261106.1" />
+    <PackageReference Include="Microsoft.Agents.AI.Hosting.OpenAI" Version="1.28.0-alpha.261106.1" />
+    <PackageReference Include="Microsoft.Agents.AI.DevUI" Version="1.28.0-preview.261106.1" />
+  </ItemGroup>
+
+</Project>
+

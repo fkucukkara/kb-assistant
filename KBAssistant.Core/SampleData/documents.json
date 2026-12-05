@@ -1,0 +1,242 @@
+[
+  {
+    "id": "HR-001",
+    "title": "Parental Leave Policy",
+    "department": "HR",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/hr/parental-leave",
+    "updatedOn": "2026-03-14",
+    "allowedGroups": ["everyone"],
+    "content": "Contoso provides 16 weeks of fully paid parental leave to all employees, regardless of gender or whether the child is born, adopted or placed through foster care. Leave may begin up to 4 weeks before the expected birth or placement date.\n\nEligibility: employees must have completed 6 months of continuous service on the first day of leave. Part-time employees receive leave pro-rated to their contracted hours.\n\nFlexible return: after the paid leave ends, employees may return on a phased schedule (60% in month one, 80% in month two) at full pay for up to 8 additional weeks. The phased return must be agreed with the line manager and recorded in Workday.\n\nHow to apply: submit a Parental Leave request in Workday at least 30 days before the intended start date, attach the medical certificate or adoption paperwork, and notify your manager. HR Business Partners confirm approval within 5 business days.\n\nBenefits continue unchanged during leave, including health insurance, pension contributions and equity vesting."
+  },
+  {
+    "id": "HR-002",
+    "title": "Remote and Hybrid Work Guidelines",
+    "department": "HR",
+    "sourceType": "Word",
+    "sourceUrl": "https://sharepoint.contoso.example/hr/Remote-Work-Guidelines.docx",
+    "updatedOn": "2026-01-20",
+    "allowedGroups": ["everyone"],
+    "content": "Contoso operates a hybrid model. Employees are expected to be in a Contoso office at least 3 days per week unless their role is designated fully remote in Workday. Team anchor days are set by the department head and published on the team calendar.\n\nWorking from another country: employees may work from abroad for up to 20 working days per calendar year with manager approval and a completed Remote Abroad form. Longer stays require approval from HR and Tax because they can create payroll and permanent-establishment obligations. Working from a country with sanctions restrictions is never permitted.\n\nHome office equipment: each employee receives a one-time home office allowance of 600 EUR/USD for a desk, chair or monitor. Receipts are submitted through the expense system under the category Home Office. IT ships a standard laptop, dock and headset to all remote staff.\n\nSecurity: remote work must use the corporate VPN or Zero Trust client on managed devices. Public Wi-Fi is allowed only with the VPN connected."
+  },
+  {
+    "id": "HR-003",
+    "title": "Annual Leave and Public Holidays",
+    "department": "HR",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/hr/annual-leave",
+    "updatedOn": "2026-02-02",
+    "allowedGroups": ["everyone"],
+    "content": "Full-time employees receive 25 days of annual leave per year plus public holidays of their country of employment. Leave accrues monthly and up to 5 unused days may be carried over to the next year; carried-over days expire on 31 March.\n\nRequests are made in Workday and approved by the line manager. Requests longer than 10 consecutive working days should be submitted at least 6 weeks in advance.\n\nSick leave: report absence to your manager before your normal start time. A medical certificate is required from the third consecutive day of illness. Contoso pays full salary for the first 26 weeks of certified sickness absence.\n\nCompany shutdown: the offices close between 25 December and 1 January. These days do not count against annual leave."
+  },
+  {
+    "id": "HR-004",
+    "title": "Salary Bands and Compensation Review Cycle",
+    "department": "HR",
+    "sourceType": "Excel",
+    "sourceUrl": "https://sharepoint.contoso.example/hr/restricted/Salary-Bands-2026.xlsx",
+    "updatedOn": "2026-04-01",
+    "allowedGroups": ["hr", "executives"],
+    "content": "Restricted: salary band data. Level L3 (Software Engineer): 62,000 to 82,000 EUR. Level L4 (Senior Engineer): 80,000 to 105,000 EUR. Level L5 (Staff Engineer): 100,000 to 135,000 EUR. Level L6 (Principal Engineer): 128,000 to 165,000 EUR. People managers add a 6 to 10 percent leadership premium to the band for their level.\n\nCompensation review cycle: annual merit reviews run in April with changes effective 1 May. Promotion cycles run in April and October. The 2026 merit budget is 4.2 percent of total base payroll, with a guideline of 0 to 3 percent for Meets Expectations, 3 to 6 percent for Exceeds and 6 to 9 percent for Outstanding.\n\nExceptions above the band maximum require written approval from the VP People and the CFO. Band data must not be shared outside HR and the executive team."
+  },
+  {
+    "id": "HR-005",
+    "title": "New Hire Onboarding Checklist",
+    "department": "HR",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/hr/onboarding",
+    "updatedOn": "2026-05-11",
+    "allowedGroups": ["everyone"],
+    "content": "Before day one: HR sends the welcome email, IT provisions the laptop and accounts, and the hiring manager assigns an onboarding buddy.\n\nWeek one: complete mandatory training in the learning portal (Security Awareness, Code of Conduct, Data Protection). Attend the company orientation on Monday at 10:00. Set up multi-factor authentication, VPN and the password manager with IT.\n\nFirst 30 days: agree on 30-60-90 day goals with your manager, meet your cross-functional partners and shadow an on-call rotation if your role requires it. Engineers get repository access through their team lead after completing the Secure Coding module.\n\nProbation: the probation period is 6 months with a formal review at 3 months. Feedback is recorded in Workday."
+  },
+  {
+    "id": "IT-001",
+    "title": "VPN and Zero Trust Access Setup",
+    "department": "IT",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/it/vpn-setup",
+    "updatedOn": "2026-06-03",
+    "allowedGroups": ["everyone"],
+    "content": "Contoso uses the Contoso Secure Access client (Zero Trust) for remote connectivity. It replaces the legacy IPsec VPN, which is retired.\n\nInstallation on Windows: open Company Portal, search for Contoso Secure Access and click Install. Sign in with your corporate email, approve the multi-factor prompt in Microsoft Authenticator and wait for the status to show Connected. On macOS the client is installed automatically by Jamf.\n\nTroubleshooting: if the client shows Posture check failed, your device is out of compliance. Run Windows Update, make sure disk encryption is enabled and reboot. If the problem persists open a ticket in ServiceNow under Network > Remote Access with the diagnostics bundle (Settings > Export diagnostics).\n\nPersonal devices are not allowed to connect to internal applications; use the web-based Virtual Desktop instead."
+  },
+  {
+    "id": "IT-002",
+    "title": "Password and Multi-Factor Authentication Standard",
+    "department": "IT",
+    "sourceType": "PDF",
+    "sourceUrl": "https://sharepoint.contoso.example/it/Password-MFA-Standard.pdf",
+    "updatedOn": "2026-02-18",
+    "allowedGroups": ["everyone"],
+    "content": "All accounts must use multi-factor authentication. The preferred factor is Microsoft Authenticator number matching or a FIDO2 security key. SMS codes are not permitted for privileged accounts.\n\nPasswords must be at least 14 characters, must not appear in breached password lists and do not expire unless compromise is suspected. Use the approved password manager to generate and store credentials. Never reuse a Contoso password on external sites.\n\nLost or stolen device: report it immediately to the Service Desk on +49 30 555 0100 or through the Security Hotline. IT will revoke sessions and remotely wipe managed devices within 30 minutes.\n\nPrivileged accounts must be separate from daily accounts and use just-in-time elevation through Privileged Identity Management with a maximum elevation window of 8 hours."
+  },
+  {
+    "id": "IT-003",
+    "title": "Software Request and Approval Process",
+    "department": "IT",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/it/software-requests",
+    "updatedOn": "2026-04-22",
+    "allowedGroups": ["everyone"],
+    "content": "Standard software from the Company Portal can be installed without approval. For anything else, create a Software Request in ServiceNow and include the business justification, the number of users and the expected annual cost.\n\nApproval flow: requests up to 500 EUR per year need line manager approval only. Requests between 500 and 5,000 EUR also require the department head. Requests above 5,000 EUR need Procurement and a security review of the vendor. Any tool that processes customer or personal data requires a Data Protection Impact Assessment before purchase.\n\nSLAs: Security review takes up to 10 business days; standard installs complete within 2 business days. Open source tools are allowed if the license is on the approved list (MIT, Apache-2.0, BSD). Copyleft licenses such as GPL and AGPL need Legal approval."
+  },
+  {
+    "id": "IT-004",
+    "title": "Laptop Refresh and Hardware Standards",
+    "department": "IT",
+    "sourceType": "Excel",
+    "sourceUrl": "https://sharepoint.contoso.example/it/Hardware-Catalog.xlsx",
+    "updatedOn": "2026-03-05",
+    "allowedGroups": ["everyone"],
+    "content": "Laptops are refreshed every 4 years. Standard models: Contoso Business 14 (Windows, 16 GB RAM, 512 GB SSD) for general staff and Contoso Pro 16 (Windows or macOS, 32 GB RAM, 1 TB SSD) for engineers and data roles.\n\nTo request a refresh before the 4-year cycle, create a Hardware Request in ServiceNow stating the fault and attaching the diagnostics report. Early refresh is approved for failures that cannot be repaired within 5 days.\n\nPeripherals: one external monitor, a dock, a keyboard and a mouse are provided per employee. Additional monitors need manager approval. Return old devices to IT within 14 days of receiving a replacement; devices are securely wiped and recycled."
+  },
+  {
+    "id": "IT-005",
+    "title": "Security Incident Reporting",
+    "department": "IT",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/it/security-incident-reporting",
+    "updatedOn": "2026-07-08",
+    "allowedGroups": ["everyone"],
+    "content": "Report any suspected security incident immediately: phishing emails, lost devices, unexpected access prompts, malware or exposed credentials. Use the Report Phish button in Outlook for suspicious email, or call the Security Hotline at +49 30 555 0199 (24x7).\n\nDo not forward suspicious emails, do not investigate on your own and do not delete evidence. The Security Operations Center (SOC) acknowledges reports within 15 minutes and classifies the incident as Low, Medium, High or Critical.\n\nIf you accidentally committed a secret to a repository, rotate it first and then notify the SOC; secret scanning will also alert the security team automatically."
+  },
+  {
+    "id": "FIN-001",
+    "title": "Travel and Expense Policy",
+    "department": "Finance",
+    "sourceType": "PDF",
+    "sourceUrl": "https://sharepoint.contoso.example/finance/Travel-Expense-Policy.pdf",
+    "updatedOn": "2026-01-15",
+    "allowedGroups": ["everyone"],
+    "content": "Business travel must be booked through the corporate travel portal. Flights under 4 hours are economy class; flights over 4 hours may be premium economy with manager approval. Business class requires VP approval.\n\nHotel limits per night: 180 EUR in standard cities, 250 EUR in London, Paris, New York and San Francisco. Meals are reimbursed up to 60 EUR per day while traveling; alcohol is not reimbursable.\n\nSubmitting expenses: submit within 30 days through the expense system with itemized receipts for any amount over 25 EUR. Expenses over 1,000 EUR need department head approval in addition to the line manager. Reimbursement is paid with the next payroll run.\n\nCorporate cards: card holders must reconcile transactions monthly. Personal expenses on the corporate card must be repaid within 30 days. Cash advances are not offered."
+  },
+  {
+    "id": "FIN-002",
+    "title": "Procurement and Purchase Approval Thresholds",
+    "department": "Finance",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/finance/procurement-thresholds",
+    "updatedOn": "2026-05-02",
+    "allowedGroups": ["everyone"],
+    "content": "All purchases of goods and services follow these approval thresholds based on total contract value over the full term:\n\nUp to 5,000 EUR: department head approval. 5,001 to 50,000 EUR: department head and Procurement, at least two quotes. 50,001 to 250,000 EUR: VP of the department, Procurement and Finance business partner, formal RFQ. Above 250,000 EUR: CFO approval and a competitive tender, plus Legal review of the contract.\n\nVendors must be onboarded in the supplier portal before the first purchase order. Onboarding includes sanctions screening, a security questionnaire for IT vendors and a W-8/W-9 or VAT certificate. Splitting a purchase to stay below a threshold is a policy violation.\n\nPurchase orders are required for all spend above 1,000 EUR. Invoices without a valid purchase order are rejected by Accounts Payable."
+  },
+  {
+    "id": "FIN-003",
+    "title": "Q3 2026 Financial Forecast (Confidential)",
+    "department": "Finance",
+    "sourceType": "Excel",
+    "sourceUrl": "https://sharepoint.contoso.example/finance/restricted/Q3-2026-Forecast.xlsx",
+    "updatedOn": "2026-07-15",
+    "allowedGroups": ["finance", "executives"],
+    "content": "Confidential forecast for the third quarter of 2026. Projected revenue is 148.5 million EUR, up 11 percent year over year, with cloud subscriptions contributing 61 percent. Gross margin is forecast at 72 percent. Operating expenses are projected at 79.2 million EUR including a 4.1 million EUR one-time restructuring charge in the EMEA sales organization.\n\nProjected operating income is 27.6 million EUR. Cash position at quarter end is forecast at 212 million EUR. Key risks: delayed enterprise renewals in the public sector (est. 3.2 million EUR) and currency headwinds on USD revenue.\n\nThis forecast is material non-public information and may not be shared outside the Finance and executive teams before the earnings release."
+  },
+  {
+    "id": "FIN-004",
+    "title": "Month-End Close Calendar",
+    "department": "Finance",
+    "sourceType": "Excel",
+    "sourceUrl": "https://sharepoint.contoso.example/finance/Close-Calendar.xlsx",
+    "updatedOn": "2026-02-27",
+    "allowedGroups": ["finance"],
+    "content": "The month-end close runs for 6 business days (WD1 to WD6). WD1: subledger cut-off, accounts payable accruals submitted by 12:00. WD2: intercompany reconciliations and FX revaluation. WD3: payroll and revenue recognition journals posted. WD4: balance sheet reconciliations signed off by account owners. WD5: flux analysis reviewed by the Finance business partners. WD6: controller review and close of the period in the ERP.\n\nLate journals after WD3 need approval from the Controller. Management reporting packs are published on WD7."
+  },
+  {
+    "id": "LEG-001",
+    "title": "Contract Review and Signature Authority",
+    "department": "Legal",
+    "sourceType": "Word",
+    "sourceUrl": "https://sharepoint.contoso.example/legal/Contract-Signature-Authority.docx",
+    "updatedOn": "2026-03-30",
+    "allowedGroups": ["everyone"],
+    "content": "No employee may sign a contract on behalf of Contoso unless they hold written signature authority. Authority is based on total contract value: department heads up to 50,000 EUR, VPs up to 250,000 EUR, the CFO up to 2 million EUR and the CEO above 2 million EUR.\n\nAll customer and vendor contracts must be reviewed by Legal before signature. Submit the draft through the Legal intake form with the business owner, counterparty, value and term. Standard turnaround is 5 business days; contracts on Contoso paper with no deviations from the template are reviewed within 2 business days.\n\nNon-negotiable terms: unlimited liability, uncapped indemnities, exclusivity and assignment of Contoso intellectual property require General Counsel approval. NDAs can be signed using the approved mutual NDA template without Legal review."
+  },
+  {
+    "id": "LEG-002",
+    "title": "Data Retention and Deletion Schedule",
+    "department": "Legal",
+    "sourceType": "PDF",
+    "sourceUrl": "https://sharepoint.contoso.example/legal/Data-Retention-Schedule.pdf",
+    "updatedOn": "2026-04-17",
+    "allowedGroups": ["everyone"],
+    "content": "Records are retained only as long as needed for business or legal reasons. Retention periods: financial records and invoices 10 years; employment records 6 years after termination; customer contracts 7 years after expiry; application logs 90 days; security audit logs 13 months; CCTV footage 30 days; marketing consent records for the duration of consent plus 3 years.\n\nPersonal data of job applicants who were not hired is deleted after 6 months unless the candidate consents to being kept in the talent pool for up to 24 months.\n\nLegal hold: when Legal issues a legal hold notice, all deletion for the named matters is suspended immediately, including automated deletion jobs. Only Legal can lift a hold.\n\nData subject requests (access, rectification, erasure) must be forwarded to the Privacy team within 2 business days. The statutory response deadline is 30 days."
+  },
+  {
+    "id": "LEG-003",
+    "title": "Open Source Usage and Licensing Policy",
+    "department": "Legal",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/legal/open-source-policy",
+    "updatedOn": "2026-05-26",
+    "allowedGroups": ["everyone"],
+    "content": "Permissive licenses (MIT, BSD-2/3, Apache-2.0, ISC) may be used in Contoso products without further approval, provided the attribution notices are preserved in the NOTICE file.\n\nWeak copyleft licenses (LGPL, MPL-2.0, EPL) may be used if the library is dynamically linked or unmodified; modifications must be shared back and require Open Source Review Board approval. Strong copyleft licenses (GPL, AGPL, SSPL) must not be linked into distributed or network-served products without written Legal approval.\n\nContributing to open source: employees may contribute to external projects on work time with manager approval. Contributions that include Contoso intellectual property or customer data require Legal review. Use your Contoso email on the Contributor License Agreement only after Legal signs off."
+  },
+  {
+    "id": "LEG-004",
+    "title": "Project Falcon Acquisition Due Diligence Summary (Privileged)",
+    "department": "Legal",
+    "sourceType": "Word",
+    "sourceUrl": "https://sharepoint.contoso.example/legal/restricted/Project-Falcon-DD.docx",
+    "updatedOn": "2026-06-19",
+    "allowedGroups": ["legal", "executives"],
+    "content": "Attorney-client privileged. Project Falcon is the proposed acquisition of Falcon Analytics GmbH for an indicative price of 84 million EUR. Due diligence identified three material findings: (1) two enterprise customer contracts contain change-of-control termination rights that would affect 9 million EUR of annual recurring revenue, (2) a pending patent dispute in Germany with an estimated exposure of 1.5 to 3 million EUR, (3) the target uses an AGPL-licensed component in its core product that would require remediation before integration.\n\nRecommended conditions: customer consents as a closing condition, a 6 million EUR indemnity escrow for 18 months and a pre-closing remediation plan for the AGPL component. Signing is targeted for the end of Q4 2026. Distribution is limited to the deal team."
+  },
+  {
+    "id": "ENG-001",
+    "title": "Release and Deployment Process",
+    "department": "Engineering",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/eng/release-process",
+    "updatedOn": "2026-08-12",
+    "allowedGroups": ["everyone"],
+    "content": "Services are deployed continuously from the main branch through the CI/CD pipeline. Every change requires a pull request with at least one approving review from a code owner, a passing build, unit tests and a clean dependency and secret scan.\n\nEnvironments: dev (automatic on merge), staging (automatic after dev smoke tests) and production (progressive rollout). Production uses canary deployment: 5 percent of traffic for 15 minutes, then 25 percent, then 100 percent, with automatic rollback if the error rate exceeds 1 percent or p95 latency regresses by more than 20 percent.\n\nChange freeze: no production deployments between 15 December and 5 January and during declared incidents. Emergency fixes during a freeze need approval from the on-call engineering manager.\n\nDatabase migrations must be backward compatible with the previous release (expand, migrate, contract) so that rollbacks never require a schema rollback."
+  },
+  {
+    "id": "ENG-002",
+    "title": "On-Call and Incident Severity Levels",
+    "department": "Engineering",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/eng/on-call-incident-severity",
+    "updatedOn": "2026-07-29",
+    "allowedGroups": ["everyone"],
+    "content": "Severity definitions. SEV1: customer-facing outage or data loss affecting many customers; page immediately, acknowledge within 5 minutes, update every 30 minutes, incident commander assigned. SEV2: major degradation or a key feature unavailable for a subset of customers; acknowledge within 15 minutes. SEV3: minor degradation with a workaround; handled during business hours. SEV4: cosmetic or internal-only issue.\n\nOn-call rotations are one week long, handed over on Monday at 10:00. Engineers are compensated with 1 day of time off for each full on-call week plus the on-call allowance. Secondary on-call is paged if the primary does not acknowledge within 10 minutes.\n\nPost-incident: a blameless post-incident review is required for every SEV1 and SEV2 within 5 business days, with action items tracked in Jira and an owner for each action."
+  },
+  {
+    "id": "ENG-003",
+    "title": "API Design and Versioning Guidelines",
+    "department": "Engineering",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/eng/api-guidelines",
+    "updatedOn": "2026-05-19",
+    "allowedGroups": ["engineering"],
+    "content": "Public HTTP APIs follow REST conventions with JSON payloads and are described with OpenAPI 3.1. Use plural nouns for resources, ISO 8601 UTC timestamps and cursor-based pagination. Errors use RFC 9457 problem details.\n\nVersioning: the major version is part of the URL path (for example /v2/orders). Additive changes (new optional fields, new endpoints) do not require a new major version. Breaking changes require a new version and a 12-month deprecation window with Deprecation and Sunset headers.\n\nInternal service-to-service communication uses gRPC with Protocol Buffers; contracts live in the shared contracts repository and are checked with buf for breaking changes. Every API must define authentication (OAuth 2.0 with Entra ID), rate limits and idempotency keys for non-idempotent POST operations."
+  },
+  {
+    "id": "ENG-004",
+    "title": "ADR-014: Qdrant as the Vector Store for Internal Search",
+    "department": "Engineering",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/eng/adr-014-vector-store",
+    "updatedOn": "2026-06-24",
+    "allowedGroups": ["engineering"],
+    "content": "Decision: use Qdrant as the vector database for internal semantic search and retrieval-augmented generation workloads, deployed as a container in dev and as a managed cluster in production.\n\nContext: we evaluated Qdrant, Azure AI Search and pgvector. Requirements were payload filtering for document-level access control, support for more than 1 million chunks, low operational overhead and an open-source license.\n\nReasons: Qdrant provides fast filtered HNSW search, payload indexes for keyword filtering (department, access groups), simple horizontal scaling and a gRPC API. pgvector was rejected for filtered recall at scale; Azure AI Search was kept as an option for workloads that need built-in document cracking and semantic ranking.\n\nConsequences: embeddings are generated with text-embedding-3-small (1536 dimensions, cosine). Access control is enforced as a filter inside the vector query, never after retrieval. Re-embedding is required when the embedding model changes."
+  },
+  {
+    "id": "ENG-005",
+    "title": "Security Incident Postmortem: Leaked CI Token (Internal)",
+    "department": "Engineering",
+    "sourceType": "Confluence",
+    "sourceUrl": "https://wiki.contoso.example/eng/restricted/postmortem-ci-token",
+    "updatedOn": "2026-08-30",
+    "allowedGroups": ["engineering", "it"],
+    "content": "Severity: SEV2. On 14 August a CI service token with write access to an internal package feed was committed to a public fork of a sample repository. Secret scanning alerted the SOC after 11 minutes and the token was revoked within 38 minutes of the commit.\n\nImpact: logs show 3 unauthorized download requests from an unknown IP address; no packages were modified and no customer data was accessed.\n\nRoot causes: the token was long-lived with excessive scope and was stored in a local env file that was not git-ignored. Action items: move all pipeline credentials to workload identity federation (owner: Platform team, due 30 October), enable push protection on all repositories, reduce token lifetime to 1 hour and add the env file pattern to the repository template."
+  },
+  {
+    "id": "ENG-006",
+    "title": "Engineering Level Expectations and Promotion Criteria",
+    "department": "Engineering",
+    "sourceType": "PDF",
+    "sourceUrl": "https://sharepoint.contoso.example/eng/Career-Ladder.pdf",
+    "updatedOn": "2026-04-08",
+    "allowedGroups": ["engineering", "hr"],
+    "content": "L3 Software Engineer: delivers well-scoped tasks with guidance and writes tested, reviewable code. L4 Senior Engineer: owns features end to end, mentors L3 engineers and improves team practices. L5 Staff Engineer: leads multi-team technical initiatives, shapes architecture and is accountable for outcomes beyond a single team. L6 Principal Engineer: sets technical direction across a department and represents Contoso externally.\n\nPromotion requires sustained performance at the next level for two consecutive review periods, a promotion packet with evidence from at least three stakeholders and calibration approval. Promotion cycles run in April and October."
+  }
+]

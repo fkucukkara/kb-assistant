@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="KBAssistant.Agents/KBAssistant.Agents.csproj" />
+  <Project Path="KBAssistant.AppHost/KBAssistant.AppHost.csproj" />
+  <Project Path="KBAssistant.Core/KBAssistant.Core.csproj" />
+  <Project Path="KBAssistant.ServiceDefaults/KBAssistant.ServiceDefaults.csproj" />
+</Solution>
