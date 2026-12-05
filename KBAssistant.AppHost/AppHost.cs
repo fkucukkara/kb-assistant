@@ -2,7 +2,7 @@ var builder = DistributedApplication.CreateBuilder(args);
 
 var foundryEndpoint = builder.AddParameter("foundry-project-endpoint");
 var chatDeployment = builder.AddParameter("foundry-chat-deployment", "gpt-5-mini");
-var embeddingDeployment = builder.AddParameter("foundry-embedding-deployment", "text-embedding-3-small");
+var embeddingDeployment = builder.AddParameter("foundry-embedding-deployment", "text-embedding-3-large");
 // Simulated caller identity for DevUI (no auth in the PoC); change to e.g. "hr,finance" to test ACL filtering.
 var callerGroups = builder.AddParameter("kb-caller-groups", "everyone,engineering");
 

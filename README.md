@@ -42,7 +42,7 @@ flowchart LR
 
 - [.NET SDK 11](https://dotnet.microsoft.com/download) and the [Aspire CLI](https://get.aspire.dev) 17+
 - Docker (for the Qdrant container)
-- A Microsoft Foundry project with a chat deployment (default `gpt-5-mini`) and an embedding deployment (`text-embedding-3-small`, 1536 dimensions)
+- A Microsoft Foundry project with a chat deployment (default `gpt-5-mini`) and an embedding deployment (`text-embedding-3-large`, 3072 dimensions)
 - `az login` with the **Azure AI User** role on the Foundry project (authentication uses `DefaultAzureCredential`)
 
 ## Run

@@ -1,12 +1,12 @@
 using Azure.AI.Projects;
 using Azure.Identity;
+
 using KBAssistant.Agents;
 using KBAssistant.Core;
 using KBAssistant.Core.Search;
+
 using Microsoft.Agents.AI.Hosting;
-using Microsoft.Agents.AI.Hosting.OpenAI;
 using Microsoft.Extensions.AI;
-using OpenAI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,7 +16,7 @@ builder.AddQdrantClient("qdrant");
 var projectEndpoint = builder.Configuration["Foundry:ProjectEndpoint"]
     ?? throw new InvalidOperationException("Foundry:ProjectEndpoint is not configured.");
 var chatDeployment = builder.Configuration["Foundry:ChatDeployment"] ?? "gpt-5-mini";
-var embeddingDeployment = builder.Configuration["Foundry:EmbeddingDeployment"] ?? "text-embedding-3-small";
+var embeddingDeployment = builder.Configuration["Foundry:EmbeddingDeployment"] ?? "text-embedding-3-large";
 
 // DefaultAzureCredential is fine for local dev; pin ManagedIdentityCredential when deployed.
 var projectClient = new AIProjectClient(new Uri(projectEndpoint), new DefaultAzureCredential());

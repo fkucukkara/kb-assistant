@@ -5,8 +5,8 @@ namespace KBAssistant.Core.Models;
 /// <summary>A searchable chunk of a knowledge-base document as stored in Qdrant.</summary>
 public sealed record KbChunk
 {
-    // Must match the embedding deployment (text-embedding-3-small = 1536).
-    public const int VectorDimensions = 1536;
+    // Must match the embedding deployment (text-embedding-3-large = 3072).
+    public const int VectorDimensions = 3072;
 
     [VectorStoreKey]
     public Guid Id { get; set; }
