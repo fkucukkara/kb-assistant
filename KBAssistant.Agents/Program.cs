@@ -19,7 +19,12 @@ var chatDeployment = builder.Configuration["Foundry:ChatDeployment"] ?? "gpt-5-m
 var embeddingDeployment = builder.Configuration["Foundry:EmbeddingDeployment"] ?? "text-embedding-3-large";
 
 // DefaultAzureCredential is fine for local dev; pin ManagedIdentityCredential when deployed.
-var projectClient = new AIProjectClient(new Uri(projectEndpoint), new DefaultAzureCredential());
+// Foundry:TenantId must be the tenant that owns the Foundry resource, otherwise the token is rejected (HTTP 400).
+var tenantId = builder.Configuration["Foundry:TenantId"];
+var projectClient = new AIProjectClient(new Uri(projectEndpoint), new DefaultAzureCredential(new DefaultAzureCredentialOptions
+{
+    TenantId = string.IsNullOrWhiteSpace(tenantId) ? null : tenantId,
+}));
 
 builder.Services.AddSingleton<IChatClient>(_ => projectClient
     .GetProjectOpenAIClient()
