@@ -5,6 +5,7 @@ using KBAssistant.Agents;
 using KBAssistant.Core;
 using KBAssistant.Core.Search;
 
+using Microsoft.Agents.AI.DevUI;
 using Microsoft.Agents.AI.Hosting;
 using Microsoft.Extensions.AI;
 
@@ -45,11 +46,13 @@ builder.AddAIAgent(KbAgentFactory.AgenticRagAgentName, KbAgentFactory.CreateAgen
 
 builder.Services.AddOpenAIResponses();
 builder.Services.AddOpenAIConversations();
+builder.AddDevUI();
 
 var app = builder.Build();
 
 app.MapOpenAIResponses();
 app.MapOpenAIConversations();
+app.MapDevUI();
 app.MapDefaultEndpoints();
 
 app.MapGet("/", () => "KB Assistant agents are running. Open DevUI from the Aspire dashboard.");
