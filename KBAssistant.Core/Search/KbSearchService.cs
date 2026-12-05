@@ -1,8 +1,9 @@
-using System.Linq.Expressions;
 using KBAssistant.Core.Models;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.VectorData;
+using Qdrant.Client;
+using Qdrant.Client.Grpc;
 
 namespace KBAssistant.Core.Search;
 
@@ -13,6 +14,7 @@ public interface IUserContextProvider
 }
 
 public sealed class KbSearchService(
+    QdrantClient qdrant,
     VectorStoreCollection<Guid, KbChunk> collection,
     IEmbeddingGenerator<string, Embedding<float>> embeddings,
     IOptions<KbOptions> options)
@@ -28,20 +30,30 @@ public sealed class KbSearchService(
     {
         var embedding = await embeddings.GenerateAsync(query, cancellationToken: cancellationToken);
 
-        var searchOptions = new VectorSearchOptions<KbChunk> { Filter = BuildFilter(user, department) };
-        var results = new List<KbSearchResult>();
+        // Ranking goes straight to Qdrant: the SK connector's SearchAsync throws TypeLoadException against VectorData 10.10.
+        var points = await qdrant.QueryAsync(
+            _options.CollectionName,
+            query: embedding.Vector.ToArray(),
+            filter: BuildFilter(user, department),
+            scoreThreshold: (float)_options.MinScore,
+            limit: (ulong)(top ?? _options.DefaultTopK),
+            payloadSelector: false,
+            cancellationToken: cancellationToken);
 
-        await foreach (var hit in collection.SearchAsync(embedding.Vector, top ?? _options.DefaultTopK, searchOptions, cancellationToken))
+        if (points.Count == 0)
         {
-            if (hit.Score is { } score && score < _options.MinScore)
-            {
-                continue;
-            }
-
-            results.Add(new KbSearchResult(hit.Record, hit.Score ?? 0));
+            return [];
         }
 
-        return results;
+        var scores = points.ToDictionary(p => Guid.Parse(p.Id.Uuid), p => p.Score);
+        var results = new List<KbSearchResult>();
+
+        await foreach (var chunk in collection.GetAsync(scores.Keys, new RecordRetrievalOptions { IncludeVectors = false }, cancellationToken))
+        {
+            results.Add(new KbSearchResult(chunk, scores[chunk.Id]));
+        }
+
+        return results.OrderByDescending(r => r.Score).ToList();
     }
 
     /// <summary>Returns all chunks of a document in order, or empty if missing or not visible to the caller.</summary>
@@ -65,16 +77,17 @@ public sealed class KbSearchService(
     }
 
     // ACL is always enforced inside the vector query, never by post-filtering.
-    internal static Expression<Func<KbChunk, bool>> BuildFilter(UserContext user, string? department)
+    internal static Filter BuildFilter(UserContext user, string? department)
     {
-        var groups = NormalizeGroups(user);
+        var filter = new Filter();
+        filter.Must.Add(Conditions.Match(nameof(KbChunk.AllowedGroups), NormalizeGroups(user)));
 
-        if (string.IsNullOrWhiteSpace(department))
+        if (!string.IsNullOrWhiteSpace(department))
         {
-            return c => c.AllowedGroups.Any(g => groups.Contains(g));
+            filter.Must.Add(Conditions.MatchKeyword(nameof(KbChunk.Department), department));
         }
 
-        return c => c.Department == department && c.AllowedGroups.Any(g => groups.Contains(g));
+        return filter;
     }
 
     private static string[] NormalizeGroups(UserContext user) =>
