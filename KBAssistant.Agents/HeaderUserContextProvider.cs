@@ -1,6 +1,7 @@
 using KBAssistant.Core;
 using KBAssistant.Core.Models;
 using KBAssistant.Core.Search;
+
 using Microsoft.Extensions.Options;
 
 namespace KBAssistant.Agents;

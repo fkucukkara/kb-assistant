@@ -1,7 +1,9 @@
 using KBAssistant.Core.Models;
+
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.VectorData;
+
 using Qdrant.Client;
 using Qdrant.Client.Grpc;
 

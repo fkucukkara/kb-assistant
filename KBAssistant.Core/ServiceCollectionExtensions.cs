@@ -1,10 +1,13 @@
 using KBAssistant.Core.Ingestion;
 using KBAssistant.Core.Models;
 using KBAssistant.Core.Search;
+
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using Microsoft.Extensions.VectorData;
+
 using Qdrant.Client;
+
 using QdrantVectorStoreImpl = Microsoft.SemanticKernel.Connectors.Qdrant.QdrantVectorStore;
 
 namespace KBAssistant.Core;
